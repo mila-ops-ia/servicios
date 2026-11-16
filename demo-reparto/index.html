@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Reparto · demo</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="img/icon/favicon.png" />
+  <link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Reparto" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#e2620c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <link rel="stylesheet" href="css/mili.css?v=7" />
+  <script>
+    try { const t = localStorage.getItem("reparto:theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Menú al costado: solo en la compu -->
+  <aside class="side" id="side" hidden>
+    <a class="marca" href="#/"><span>📦</span><span>Reparto<small>Demo · datos de ejemplo</small></span></a>
+    <button class="btn block" data-act="cargar">+ Cargar</button>
+    <nav>
+      <a href="#/" data-tab=""><span class="i">🏠</span>Inicio</a>
+      <a href="#/movimientos" data-tab="movimientos"><span class="i">📋</span>Movimientos</a>
+      <a href="#/numeros" data-tab="numeros"><span class="i">📊</span>Números</a>
+      <a href="#/mas" data-tab="mas"><span class="i">⚙️</span>Más</a>
+    </nav>
+    <div class="side-foot small muted" id="side-foot"></div>
+  </aside>
+
+  <main id="app"></main>
+
+  <!-- Barra de abajo: 4 secciones y el "+" para cargar -->
+  <div class="tabbar" id="tabbar" hidden>
+    <nav>
+      <a href="#/" data-tab=""><span class="i">🏠</span>Inicio</a>
+      <a href="#/movimientos" data-tab="movimientos"><span class="i">📋</span>Movimientos</a>
+      <button class="fab" data-act="cargar" aria-label="Cargar algo">+</button>
+      <a href="#/numeros" data-tab="numeros"><span class="i">📊</span>Números</a>
+      <a href="#/mas" data-tab="mas"><span class="i">⚙️</span>Más</a>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js?v=7"></script>
+  <script src="js/calc.js?v=7"></script>
+  <script src="js/store.js?v=7"></script>
+  <script src="js/mili.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
+</body>
+</html>
