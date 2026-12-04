@@ -316,6 +316,17 @@
   .recomenda-form .boton{justify-self:start}
   .compartir-txt{margin:18px 0 0!important;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.95rem}
   button.boton-borde{background:transparent}
+  .cuota{display:block;font-family:var(--texto);font-weight:500;font-size:.78rem;color:var(--gris);margin-top:2px}
+  /* Niveles */
+  .niveles{display:grid;gap:12px;margin-top:24px}
+  .nivel{background:#fff;border-radius:var(--radio);padding:20px 22px;border:1.5px solid rgba(28,28,39,.06);display:grid;gap:4px}
+  .nivel.destacado{border-color:var(--violeta)}
+  .nivel small{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violeta)}
+  .nivel b{font-family:var(--display);font-size:1.5rem;font-weight:800}
+  .nivel p{margin:0 0 6px;color:var(--gris);font-size:.95rem}
+  .nivel-precio{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--violeta)}
+  .nivel .cuota{color:var(--gris);font-size:.88rem}
+  @media (min-width:860px){.niveles{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -371,17 +382,14 @@
 <section id="precios">
   <div class="contenedor angosto">
     <span class="etiqueta">Precios</span>
-    <h2>Precios de lanzamiento, <em>pago único.</em></h2>
-    <ul class="lista-precios">
-      <li><div><b>Web o catálogo</b><small>Lo que vendés, con pedido directo a tu WhatsApp.</small></div><span data-usd="80" data-gs="600000">Gs 600.000</span></li>
-      <li><div><b>Tienda online</b><small>Carrito, buscador y panel de pedidos y stock.</small></div><span data-usd="135" data-gs="1000000">Gs 1.000.000</span></li>
-      <li><div><b>Asistente de compra</b><small>Chat en tu tienda que busca y sugiere. Sin costo mensual.</small></div><span data-usd="45" data-gs="350000">Gs 350.000</span></li>
-      <li><div><b>Automatización</b><small>Un aviso o un reporte que se hace solo por WhatsApp.</small></div><span data-usd="60" data-gs="450000">Gs 450.000</span></li>
-      <li><div><b>App de gestión</b><small>Clientes, cobros o stock en un solo lugar.</small></div><span data-usd="265" data-gs="2000000">Gs 2.000.000</span></li>
-      <li><div><b>Agente de IA</b><small>Responde consultas con tu catálogo. Más uso mensual de IA.</small></div><span data-usd="160" data-gs="1200000">Gs 1.200.000</span></li>
-    </ul>
+    <h2>Elegí tu <em>nivel.</em></h2>
+    <div class="niveles">
+      <div class="nivel"><small>Nivel 1</small><b>🚀 Despegue</b><p>Catálogo online con pedidos a tu WhatsApp.</p><span class="nivel-precio" data-usd="80" data-gs="600000">Gs 600.000</span><span class="cuota" data-pre="o 3 cuotas de " data-usd="27" data-gs="200000">o 3 cuotas de Gs 200.000</span></div>
+      <div class="nivel destacado"><small>Nivel 2</small><b>⭐ Estrella</b><p>Tienda online + asistente que responde + aviso de cada pedido.</p><span class="nivel-precio" data-usd="160" data-gs="1200000">Gs 1.200.000</span><span class="cuota" data-pre="o 3 cuotas de " data-usd="53" data-gs="400000">o 3 cuotas de Gs 400.000</span></div>
+      <div class="nivel"><small>Nivel 3</small><b>🏆 Ganador</b><p>Todo lo anterior + app para tus números y cobros.</p><span class="nivel-precio" data-usd="375" data-gs="2800000">Gs 2.800.000</span><span class="cuota" data-pre="o 3 cuotas de " data-usd="125" data-gs="933400">o 3 cuotas de Gs 933.400</span></div>
+    </div>
     <a class="boton boton-violeta" href="propuesta/" style="margin-top:18px">Ver la propuesta completa →</a>
-    <p class="nota-precios">Hosting incluido, sin costo mensual.</p>
+    <p class="nota-precios">Precios de lanzamiento. Hasta 3 cuotas sin interés. Hosting incluido, sin costo mensual.</p>
     <p class="nota-precios" data-moneda-nota hidden></p>
     <div class="de-la-mano"><b>Siempre de la mano 🤝</b><p>Te enseño a usarla y la dejo andando. Si querés, seguimos juntos: cambios chicos, ayuda y una revisión de números por <span data-usd="20" data-gs="150000" data-suf=" al mes">Gs 150.000 al mes</span>.</p></div>
   </div>
@@ -501,11 +509,9 @@
       { k: "volumen", t: "¿Cuántos pedidos o clientes tenés por semana?", o: [["🌱","Menos de 10"],["🌿","Entre 10 y 50"],["🌳","Más de 50"]] }
     ];
     const SERV = {
-      web: { n: "Web o catálogo", usd: 80, gs: 600000, d: "Tus productos y precios a la vista, con pedido directo a tu WhatsApp. Dejás de mandar fotos y precios uno por uno." },
-      tienda: { n: "Tienda online", usd: 135, gs: 1000000, d: "Carrito, buscador y un panel donde ves pedidos y stock. El pedido te llega armado." },
-      asistente: { n: "Asistente de compra", usd: 45, gs: 350000, d: "Un chat en tu tienda que responde y sugiere productos por vos, sin costo mensual." },
-      auto: { n: "Automatización", usd: 60, gs: 450000, d: "Avisos y recordatorios que salen solos por WhatsApp, sin que tengas que acordarte." },
-      app: { n: "App de gestión", usd: 265, gs: 2000000, d: "Clientes, cobros y números en un solo lugar, para saber cómo va tu negocio de un vistazo." }
+      n1: { n: "Nivel 1 · Despegue", usd: 80, gs: 600000, d: "Tu catálogo online con pedidos directo a tu WhatsApp. Dejás de mandar fotos y precios uno por uno." },
+      n2: { n: "Nivel 2 · Estrella", usd: 160, gs: 1200000, d: "Tienda online con un asistente que responde por vos y un aviso de cada pedido." },
+      n3: { n: "Nivel 3 · Ganador", usd: 375, gs: 2800000, d: "Tu tienda o tus servicios más una app para ver números y cobros de un vistazo." }
     };
     const caja = document.getElementById("diag"), r = {};
     let paso = 0;
@@ -532,20 +538,20 @@
       const vendeCosas = ["Productos", "Comida o pedidos", "Ropa o accesorios"].includes(r.rubro);
       const sinWeb = r.canal !== "Ya tengo web";
       let id;
-      if (r.dolor === "Responder siempre lo mismo") id = sinWeb ? "web" : "asistente";
-      else if (r.dolor === "Anotar pedidos y cuentas") id = vendeCosas ? "tienda" : "app";
-      else if (r.dolor === "No saber si gano o pierdo") id = "app";
-      else if (r.dolor === "Perseguir cobros o avisar") id = "auto";
-      else id = vendeCosas ? (sinWeb ? "web" : "tienda") : "app";
+      if (r.dolor === "Responder siempre lo mismo") id = sinWeb ? "n1" : "n2";
+      else if (r.dolor === "Anotar pedidos y cuentas") id = vendeCosas ? "n2" : "n3";
+      else if (r.dolor === "No saber si gano o pierdo") id = "n3";
+      else if (r.dolor === "Perseguir cobros o avisar") id = vendeCosas ? "n2" : "n3";
+      else id = vendeCosas ? (sinWeb ? "n1" : "n2") : "n3";
       const etapa = r.volumen === "Menos de 10" ? "Estás arrancando: conviene algo simple, que te ordene desde el principio."
         : r.volumen === "Entre 10 y 50" ? "Ya tenés movimiento: es el momento de ordenarlo antes de que te desborde."
         : "Tenés volumen: cada tarea que se hace sola te devuelve horas por semana.";
       const s = SERV[id];
-      const extra = sinWeb && !["web", "tienda"].includes(id) && vendeCosas ? `<p class="extra">Y como hoy todo pasa por el chat, un <b>catálogo online</b> sería un buen segundo paso.</p>` : "";
+      const extra = "";
       const resumen = `Hola! Hice el diagnóstico en mila·ops. Ofrezco: ${r.rubro}. Pedidos por: ${r.canal}. Lo que más tiempo me quita: ${r.dolor}. Por semana: ${r.volumen}. Me recomendó: ${s.n}.`;
       caja.innerHTML = `<div class="diag-res"><div class="diag-paso">Tu diagnóstico</div><div class="diag-barra"><i style="width:100%"></i></div>
         <p>${etapa}</p>
-        <div class="reco"><small>Lo que te recomiendo</small><b>${s.n}<span data-usd="${s.usd}" data-gs="${s.gs}">Gs ${s.gs.toLocaleString("es-AR")}</span></b><p>${s.d}</p></div>
+        <div class="reco"><small>Lo que te recomiendo</small><b>${s.n}<span data-usd="${s.usd}" data-gs="${s.gs}">Gs ${s.gs.toLocaleString("es-AR")}</span></b><p>${s.d} Podés pagarlo en hasta 3 cuotas sin interés.</p></div>
         ${extra}
         <div class="acciones"><a class="boton boton-violeta" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(resumen)}">Charlemos tu caso</a>
         <button type="button" class="boton boton-borde" id="diag-otra">Hacerlo de nuevo</button></div></div>`;
@@ -582,6 +588,6 @@
   const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("visible"); obs.unobserve(e.target); } }), {threshold:.12});
   document.querySelectorAll(".revelar").forEach(el => obs.observe(el));
 </script>
-<script src="js/moneda.js?v=3"></script>
+<script src="js/moneda.js?v=4"></script>
 </body>
 </html>

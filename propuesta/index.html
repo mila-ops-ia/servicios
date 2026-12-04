@@ -80,6 +80,9 @@
   @media (max-height:700px){ .caja{gap:12px} .app img{height:64px;width:48px} }
   @media (prefers-reduced-motion:reduce){.pista{transition:none}}
 
+  .precio-col{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto}
+  .cuota{font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:.75rem;color:var(--gris)}
+  .nv{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violeta)}
 </style>
 </head>
 <body>
@@ -144,14 +147,13 @@
     <section class="hoja" aria-label="5 de 6">
       <div class="caja">
         <p class="num">04 · Precios de lanzamiento</p>
-        <h2>Pago <em>único</em></h2>
+        <h2>Elegí tu <em>nivel</em></h2>
         <ul class="precios">
-          <li>Web o catálogo <b data-usd="80" data-gs="600000">Gs 600.000</b></li>
-          <li>Tienda online <b data-usd="135" data-gs="1000000">Gs 1.000.000</b></li>
-          <li>Automatización <b data-usd="60" data-gs="450000">Gs 450.000</b></li>
-          <li>App de gestión <b data-usd="265" data-gs="2000000">Gs 2.000.000</b></li>
+          <li><span><small class="nv">Nivel 1</small>🚀 Despegue</span><span class="precio-col"><b data-usd="80" data-gs="600000">Gs 600.000</b><small class="cuota" data-pre="o 3 × " data-usd="27" data-gs="200000">o 3 × Gs 200.000</small></span></li>
+          <li><span><small class="nv">Nivel 2</small>⭐ Estrella</span><span class="precio-col"><b data-usd="160" data-gs="1200000">Gs 1.200.000</b><small class="cuota" data-pre="o 3 × " data-usd="53" data-gs="400000">o 3 × Gs 400.000</small></span></li>
+          <li><span><small class="nv">Nivel 3</small>🏆 Ganador</span><span class="precio-col"><b data-usd="375" data-gs="2800000">Gs 2.800.000</b><small class="cuota" data-pre="o 3 × " data-usd="125" data-gs="933400">o 3 × Gs 933.400</small></span></li>
         </ul>
-        <p class="nota">Sin costo mensual de hosting.</p>
+        <p class="nota">Hasta 3 cuotas sin interés. Sin costo mensual de hosting.</p>
         <p class="nota" data-moneda-nota hidden></p>
       </div>
     </section>
@@ -179,7 +181,7 @@
   </div>
 </div>
 
-<script src="../js/moneda.js?v=3"></script>
+<script src="../js/moneda.js?v=4"></script>
 <script>
   const WHATSAPP = "595985230647";
   const pista = document.getElementById("pista"), puntos = document.getElementById("puntos");

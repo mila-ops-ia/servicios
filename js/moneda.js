@@ -37,7 +37,7 @@
       if (p.id === "PY" && el.dataset.gs) txt = `Gs ${miles(+el.dataset.gs)}`;
       else if (tasa) txt = `${p.signo} ${miles(lindo(usd * tasa))}`;
       else txt = `USD ${miles(usd)}`;
-      el.textContent = txt + suf;
+      el.textContent = (el.dataset.pre || "") + txt + suf;
     });
     document.querySelectorAll("[data-moneda-nota]").forEach(n => {
       n.textContent = p.id === "PY" ? "" : tasa ? `Aprox., según el dólar de hoy. La referencia es en dólares.` : p.moneda === "USD" ? "" : "Te muestro los precios en dólares.";
