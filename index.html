@@ -314,6 +314,8 @@
   .recomenda-form input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--crema-2);background:var(--crema);color:var(--tinta)}
   .recomenda-form input:focus{outline:none;border-color:var(--violeta)}
   .recomenda-form .boton{justify-self:start}
+  .compartir-txt{margin:18px 0 0!important;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.95rem}
+  button.boton-borde{background:transparent}
 </style>
 </head>
 <body>
@@ -411,6 +413,7 @@
         <label>¿Qué necesita? <small>(opcional)</small><input name="que" maxlength="120" placeholder="Ej.: toma pedidos por Instagram"></label>
         <button class="boton boton-violeta" type="submit">Mandármelo por WhatsApp</button>
       </form>
+      <p class="compartir-txt">¿Preferís pasarle la web directo? <button type="button" class="boton boton-borde boton-chico" data-compartir>📲 Compartir mila·ops</button></p>
     </div>
   </div>
 </section>
@@ -423,6 +426,7 @@
     <div class="acciones" style="justify-content:center">
       <a class="boton boton-violeta" id="boton-wa" href="https://wa.me/595985230647" target="_blank" rel="noopener">Escribime por WhatsApp</a>
       <a class="boton boton-borde" href="https://www.linkedin.com/in/milagros-sanabria/" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" class="boton boton-borde" data-compartir>📲 Compartir</button>
     </div>
   </div>
 </section>
@@ -564,6 +568,14 @@
     const f = new FormData(e.target), que = (f.get("que") || "").trim();
     const txt = `Hola! Soy ${f.get("yo").trim()} y te quiero recomendar un emprendimiento para mila·ops: ${f.get("quien").trim()}.${que ? " Necesita: " + que + "." : ""}`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+  });
+
+  // Compartir la web: menú del celu si existe, si no WhatsApp
+  const TXT_COMPARTIR = "✨ ¡Novedad! Lancé mila·ops 💜\nArmo webs, tiendas y apps para emprendimientos que hoy viven en el chat, para que tu negocio se ordene solo.\n\n👉 Hacé el diagnóstico en 1 minuto y te digo qué te conviene\n👉 Probá mis demos: tocás todo antes de decidir\n👉 Precios de lanzamiento, pago único\n\n🎁 Y si conocés a alguien que lo necesite, recomendámelo y ganás el 20 %";
+  const URL_WEB = "https://mila-ops-ia.github.io/servicios/";
+  document.querySelectorAll("[data-compartir]").forEach(b => b.onclick = async () => {
+    if (navigator.share) { try { await navigator.share({ title: "mila·ops", text: TXT_COMPARTIR, url: URL_WEB }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    window.open(`https://wa.me/?text=${encodeURIComponent(TXT_COMPARTIR + "\n\n" + URL_WEB)}`, "_blank", "noopener");
   });
 
   // Aparición al hacer scroll
