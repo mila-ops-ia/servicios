@@ -302,6 +302,18 @@
   }
   .mensajes{min-height:390px}
   section{scroll-margin-top:80px}
+
+  /* Recomendá y ganá */
+  .recomenda{background:#fff;border-radius:var(--radio);padding:26px 22px;border:2px dashed var(--lila)}
+  .recomenda h2{font-size:clamp(1.7rem,4.4vw,2.4rem);margin:8px 0 12px}
+  .recomenda p{color:var(--gris);margin:0 0 18px}
+  .recomenda p b{color:var(--violeta);white-space:nowrap}
+  .recomenda-form{display:grid;gap:12px}
+  .recomenda-form label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+  .recomenda-form small{color:var(--gris);font-weight:500}
+  .recomenda-form input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--crema-2);background:var(--crema);color:var(--tinta)}
+  .recomenda-form input:focus{outline:none;border-color:var(--violeta)}
+  .recomenda-form .boton{justify-self:start}
 </style>
 </head>
 <body>
@@ -312,6 +324,7 @@
     <a href="#diagnostico">Diagnóstico</a>
     <a href="#precios">Precios</a>
     <a href="#casos">Demos</a>
+    <a href="#recomenda">Recomendá</a>
     <a href="#contacto">Contacto</a>
   </nav>
   <div style="display:flex;gap:6px;align-items:center"><button type="button" class="pais" data-pais-boton aria-label="Cambiar país">🌎</button>
@@ -382,6 +395,23 @@
       <li><b>Reparto</b> · cuánto gana limpio por hora un repartidor. <a href="demo-reparto/" target="_blank" rel="noopener">Demo ↗</a></li>
       <li><b>Búsqueda automática</b> · avisos filtrados y cargados en una planilla, todos los días.</li>
     </ul>
+  </div>
+</section>
+
+<!-- Recomendá y ganá -->
+<section id="recomenda" style="padding-top:0">
+  <div class="contenedor angosto">
+    <div class="recomenda">
+      <span class="etiqueta">Recomendá y ganá</span>
+      <h2>¿Conocés un emprendimiento que vive <em>en el chat?</em></h2>
+      <p>Recomendámelo y ganás el <b>15 %</b> del trabajo que contrate. Por ejemplo, por una tienda online te llevás <b data-usd="20" data-gs="150000">Gs 150.000</b>. Te pago cuando el cliente termina de pagar.</p>
+      <form class="recomenda-form" id="recomenda-form">
+        <label>Tu nombre<input name="yo" required maxlength="50" placeholder="Ej.: Ana"></label>
+        <label>¿A quién me recomendás?<input name="quien" required maxlength="80" placeholder="Ej.: Dulces Caro, pastelería"></label>
+        <label>¿Qué necesita? <small>(opcional)</small><input name="que" maxlength="120" placeholder="Ej.: toma pedidos por Instagram"></label>
+        <button class="boton boton-violeta" type="submit">Mandármelo por WhatsApp</button>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -527,6 +557,14 @@
     if (e.isIntersecting) tabs.forEach(t => t.setAttribute("aria-current", t.dataset.sec === e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
   ["inicio", "diagnostico", "precios", "casos", "contacto"].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+
+  // Recomendá y ganá: arma el WhatsApp, no se guarda nada
+  document.getElementById("recomenda-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target), que = (f.get("que") || "").trim();
+    const txt = `Hola! Soy ${f.get("yo").trim()} y te quiero recomendar un emprendimiento para mila·ops: ${f.get("quien").trim()}.${que ? " Necesita: " + que + "." : ""}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+  });
 
   // Aparición al hacer scroll
   const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("visible"); obs.unobserve(e.target); } }), {threshold:.12});
