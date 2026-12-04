@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Propuesta mila·ops · Milagros Sanabria</title>
+<meta name="description" content="Webs, tiendas y automatizaciones para tu negocio. Precios de lanzamiento.">
+<meta property="og:title" content="¿Seguís anotando pedidos en el chat?">
+<meta property="og:description" content="Webs, tiendas y automatizaciones para tu negocio. Precios de lanzamiento.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%236b63d0'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='white'%3Em%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--crema:#f5f3ef;--tinta:#1c1c27;--gris:#5c5c6e;--violeta:#6b63d0;--lila:#a29bf2;--lila-suave:#ecebf8;--display:"Bricolage Grotesque",sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--crema);color:var(--tinta);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased}
+  h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0}
+  h1{font-size:clamp(2.4rem,8vw,3.8rem)}
+  h2{font-size:clamp(1.9rem,6vw,2.8rem)}
+  em{font-style:normal;color:var(--violeta)}
+  p{margin:0}
+  header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+  .marca{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--tinta);text-decoration:none;letter-spacing:-.03em}
+  .marca span{color:var(--violeta)}
+  .acciones{display:flex;gap:6px}
+  .boton{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;color:#fff;background:var(--violeta);border:0;cursor:pointer;font-family:inherit}
+  .boton.borde{background:transparent;color:var(--tinta);border:1.5px solid rgba(28,28,39,.2)}
+  .chico{padding:8px 13px;font-size:.88rem}
+  #musica[aria-pressed="true"]{background:var(--violeta);color:#fff;border-color:var(--violeta)}
+  .escena{flex:1;min-height:0;position:relative;overflow:hidden}
+  .pista{display:flex;height:100%;transition:transform .35s ease;touch-action:pan-y}
+  .hoja{flex:0 0 100%;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;padding:10px 24px;overflow-y:auto}
+  .caja{width:100%;max-width:560px;display:flex;flex-direction:column;gap:18px;margin:auto 0}
+  .centro{text-align:center;align-items:center}
+  .num{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violeta)}
+  .bajada{font-size:1.15rem;color:var(--gris);line-height:1.45}
+  .desliza{font-size:.9rem;font-weight:700;color:var(--violeta)}
+  .foto{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--lila)}
+  .cuatro{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cuatro div{background:#fff;border-radius:20px;padding:18px 16px;font-weight:700;font-size:1.05rem;display:flex;flex-direction:column;gap:8px}
+  .cuatro i{font-style:normal;font-size:1.8rem}
+  .apps{display:flex;flex-direction:column;gap:10px}
+  .app{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:1.5px solid transparent;border-radius:20px;padding:10px 14px 10px 10px;cursor:pointer;text-align:left;font-family:inherit;color:var(--tinta)}
+  .app:hover,.app:focus-visible{border-color:var(--violeta);outline:0}
+  .app img{width:58px;height:78px;object-fit:cover;object-position:top;border-radius:10px;border:3px solid var(--tinta);background:#fff;flex:0 0 auto}
+  .app b{display:block;font-size:1.05rem}
+  .app small{display:block;color:var(--gris);font-size:.88rem;margin-top:2px}
+  .app .ir{margin-left:auto;background:var(--violeta);color:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.82rem;white-space:nowrap}
+  .demo-aviso{font-size:.85rem;color:var(--gris)}
+  .demo-aviso b{background:var(--violeta);color:#fff;border-radius:6px;padding:1px 6px;font-size:.75rem;letter-spacing:.06em}
+  .pasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .pasos li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:14px 16px;line-height:1.35;font-weight:600}
+  .pasos li span{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1;color:var(--violeta);flex:0 0 auto}
+  .pasos small{display:block;color:var(--gris);font-size:.9rem;margin-top:2px;font-weight:500}
+  .pasos small b{color:var(--violeta)}
+  .precios{list-style:none;padding:0;margin:0;background:#fff;border-radius:20px}
+  .precios li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 18px;border-top:1px solid rgba(28,28,39,.07);font-weight:600;font-size:1.02rem}
+  .precios li:first-child{border-top:0}
+  .precios b{font-family:var(--display);font-size:1.12rem;color:var(--violeta);white-space:nowrap}
+  .nota{font-size:.9rem;color:var(--gris)}
+  .flecha{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--tinta);font-size:24px;cursor:pointer;display:grid;place-items:center;z-index:2}
+  .flecha:disabled{opacity:.3;cursor:default}
+  .ant{left:14px}.sig{right:14px}
+  footer{display:flex;justify-content:center;padding:12px 16px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .puntos{display:flex;gap:7px}
+  .puntos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(28,28,39,.2);cursor:pointer}
+  .puntos button[aria-current="true"]{background:var(--violeta);width:24px;border-radius:99px}
+  .visor{position:fixed;inset:0;z-index:40;background:rgba(28,28,39,.6);display:flex;align-items:center;justify-content:center}
+  .visor[hidden]{display:none}
+  .visor-marco{display:flex;flex-direction:column;background:#fff;width:100%;height:100%}
+  .visor-barra{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid rgba(28,28,39,.08);font-size:.9rem}
+  .visor-barra .etiqueta{background:var(--violeta);color:#fff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.75rem;letter-spacing:.06em}
+  .visor-barra .titulo{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .visor-barra button{border:1.5px solid rgba(28,28,39,.2);background:#fff;border-radius:999px;padding:6px 14px;font:700 .85rem Inter,system-ui,sans-serif;cursor:pointer;color:var(--tinta)}
+  .visor iframe{flex:1;width:100%;border:0;background:#fff}
+  @media (min-width:700px){ .visor-marco{width:400px;height:min(820px,94vh);border-radius:28px;overflow:hidden;border:6px solid var(--tinta)} }
+  @media (max-width:640px){ .flecha{display:none} .hoja{padding:6px 18px} }
+  @media (max-height:700px){ .caja{gap:12px} .app img{height:64px;width:48px} }
+  @media (prefers-reduced-motion:reduce){.pista{transition:none}}
+
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="../">mila<span>·</span>ops</a>
+  <div class="acciones">
+    <button class="boton borde chico" type="button" data-pais-boton aria-label="Cambiar país">🌎</button>
+    <button class="boton borde chico" id="musica" aria-pressed="false" aria-label="Música">♪</button>
+    <a class="boton borde chico" href="Propuesta%20mila-ops%20-%20Milagros%20Sanabria.pdf" download aria-label="Descargar PDF">⬇ PDF</a>
+  </div>
+</header>
+
+<main class="escena" aria-roledescription="carrusel" aria-label="Propuesta mila·ops">
+  <div class="pista" id="pista">
+
+    <section class="hoja" aria-label="1 de 6">
+      <div class="caja centro">
+        <h1>¿Seguís anotando pedidos <em>en el chat?</em></h1>
+        <p class="bajada">Te armo la web o la app para que tu negocio se ordene solo.</p>
+        <p class="desliza">Deslizá →</p>
+      </div>
+    </section>
+
+    <section class="hoja" aria-label="2 de 6">
+      <div class="caja">
+        <p class="num">01 · Qué te armo</p>
+        <h2>Lo que tu negocio <em>necesita</em></h2>
+        <div class="cuatro">
+          <div><i>🛍️</i>Tienda o catálogo online</div>
+          <div><i>⚙️</i>Avisos que se hacen solos</div>
+          <div><i>📊</i>App para tus números</div>
+          <div><i>💬</i>Chat que vende por vos</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hoja" aria-label="3 de 6">
+      <div class="caja">
+        <p class="num">02 · Probalas vos</p>
+        <h2>Tocá una y <em>usala</em></h2>
+        <div class="apps">
+          <button class="app" type="button" data-demo="../demo-tienda/" data-nombre="Tienda"><img src="img/tienda-py-movil.jpg" alt=""><span><b>Tienda online</b><small>Buscás, elegís y armás el pedido</small></span><span class="ir">Abrir</span></button>
+          <button class="app" type="button" data-demo="../demo-reparto/" data-nombre="Reparto"><img src="img/reparto-movil.jpg" alt=""><span><b>Reparto</b><small>Cuánto ganás limpio por hora</small></span><span class="ir">Abrir</span></button>
+          <button class="app" type="button" data-demo="../demo-cartera/" data-nombre="Préstamos"><img src="img/cartera-movil.jpg" alt=""><span><b>Préstamos</b><small>Cobros, cuotas y la salud del negocio</small></span><span class="ir">Abrir</span></button>
+        </div>
+        <p class="demo-aviso"><b>DEMO</b> Son copias con datos de ejemplo. Podés tocar todo, no se guarda ni se manda nada.</p>
+      </div>
+    </section>
+
+    <section class="hoja" aria-label="4 de 6">
+      <div class="caja">
+        <p class="num">03 · Acompañamiento</p>
+        <h2>Siempre <em>de la mano</em></h2>
+        <ol class="pasos">
+          <li><span>1</span><div>Te enseño a usarla<small>Paso a paso, hasta que la uses sin dudas.</small></div></li>
+          <li><span>2</span><div>La dejo andando<small>Y comparamos el antes y el después.</small></div></li>
+          <li><span>3</span><div>Seguimos juntos, si querés<small>Cambios chicos, ayuda y una revisión de números: <b data-usd="20" data-gs="150000" data-suf=" por mes">Gs 150.000 por mes</b>.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="hoja" aria-label="5 de 6">
+      <div class="caja">
+        <p class="num">04 · Precios de lanzamiento</p>
+        <h2>Pago <em>único</em></h2>
+        <ul class="precios">
+          <li>Web o catálogo <b data-usd="80" data-gs="600000">Gs 600.000</b></li>
+          <li>Tienda online <b data-usd="135" data-gs="1000000">Gs 1.000.000</b></li>
+          <li>Automatización <b data-usd="60" data-gs="450000">Gs 450.000</b></li>
+          <li>App de gestión <b data-usd="265" data-gs="2000000">Gs 2.000.000</b></li>
+        </ul>
+        <p class="nota">Sin costo mensual de hosting.</p>
+        <p class="nota" data-moneda-nota hidden></p>
+      </div>
+    </section>
+
+    <section class="hoja" aria-label="6 de 6">
+      <div class="caja centro">
+        <img class="foto" src="img/mila.jpg" alt="Milagros Sanabria">
+        <h2>¿<em>Charlamos</em>?</h2>
+        <p class="bajada">Contame qué te quita tiempo y lo pensamos juntos 💜</p>
+        <a class="boton" id="wa" href="https://wa.me/595985230647" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      </div>
+    </section>
+
+  </div>
+  <button class="flecha ant" id="ant" aria-label="Anterior">‹</button>
+  <button class="flecha sig" id="sig" aria-label="Siguiente">›</button>
+</main>
+
+<footer><div class="puntos" id="puntos"></div></footer>
+
+<div class="visor" id="visor" hidden>
+  <div class="visor-marco" role="dialog" aria-modal="true" aria-label="Demo">
+    <div class="visor-barra"><span class="etiqueta">DEMO</span><span class="titulo" id="visorTitulo"></span><button type="button" id="visorCerrar">Cerrar ✕</button></div>
+    <iframe id="visorApp" title="Demo de la app"></iframe>
+  </div>
+</div>
+
+<script src="../js/moneda.js?v=3"></script>
+<script>
+  const WHATSAPP = "595985230647";
+  const pista = document.getElementById("pista"), puntos = document.getElementById("puntos");
+  const total = pista.children.length;
+  for (let i = 0; i < total; i++) puntos.insertAdjacentHTML("beforeend", `<button aria-label="Ir a la ${i + 1}"></button>`);
+  let actual = 0;
+  function ir(n) {
+    actual = Math.max(0, Math.min(total - 1, n));
+    pista.style.transform = `translateX(${-100 * actual}%)`;
+    puntos.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === actual));
+    document.getElementById("ant").disabled = actual === 0;
+    document.getElementById("sig").disabled = actual === total - 1;
+    history.replaceState(null, "", "#" + (actual + 1));
+  }
+  puntos.querySelectorAll("button").forEach((b, i) => b.onclick = () => ir(i));
+  document.getElementById("ant").onclick = () => ir(actual - 1);
+  document.getElementById("sig").onclick = () => ir(actual + 1);
+  // Abrir una demo adentro del folleto
+  const visor = document.getElementById("visor"), visorApp = document.getElementById("visorApp");
+  document.querySelectorAll("[data-demo]").forEach(b => b.onclick = () => {
+    document.getElementById("visorTitulo").textContent = b.dataset.nombre + " · datos de ejemplo";
+    visorApp.src = b.dataset.demo; visor.hidden = false; document.getElementById("visorCerrar").focus();
+  });
+  function cerrarVisor() { visor.hidden = true; visorApp.src = "about:blank"; }
+  document.getElementById("visorCerrar").onclick = cerrarVisor;
+  visor.addEventListener("click", e => { if (e.target === visor) cerrarVisor(); });
+  addEventListener("keydown", e => {
+    if (!visor.hidden) { if (e.key === "Escape") cerrarVisor(); return; }
+    if (document.querySelector(".pais-velo")) return;
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); ir(actual + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); ir(actual - 1); }
+  });
+  let x0 = null, y0 = null;
+  pista.addEventListener("touchstart", e => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  pista.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) ir(actual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  document.getElementById("wa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola! Vi tu propuesta mila·ops y quiero consultarte.")}`;
+  ir((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  // Música original (Web Audio): acordes suaves y una melodía corta, en loop. Arranca al primer toque.
+  const boton = document.getElementById("musica");
+  let ctx = null, master = null, sonando = false, prox = 0, paso = 0, timer = null;
+  const nota = n => 440 * Math.pow(2, (n - 69) / 12);
+  const ACORDES = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]]; // Am7 Fmaj7 Cmaj7 G7
+  const MELODIA = [76, 0, 72, 74, 76, 0, 79, 0, 77, 0, 76, 74, 72, 0, 0, 0];
+  const PULSO = 60 / 92 / 2; // corcheas a 92 bpm
+  function tono(f, t, dur, vol, tipo) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = tipo; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function programar() {
+    while (prox < ctx.currentTime + 0.3) {
+      const compas = Math.floor(paso / 16) % ACORDES.length, k = paso % 16;
+      if (k === 0) ACORDES[compas].forEach(n => tono(nota(n), prox, PULSO * 15, 0.05, "sine"));
+      if (k % 4 === 0) tono(nota(ACORDES[compas][0] - 12), prox, PULSO * 3, 0.09, "triangle");
+      const m = MELODIA[k];
+      if (m && Math.floor(paso / 16) % 2 === 1) tono(nota(m), prox, PULSO * 1.6, 0.04, "triangle");
+      prox += PULSO; paso++;
+    }
+  }
+  function prender() {
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); }
+    ctx.resume(); prox = ctx.currentTime + 0.05; sonando = true;
+    timer = setInterval(programar, 100); boton.setAttribute("aria-pressed", "true");
+  }
+  function apagar() { sonando = false; clearInterval(timer); if (ctx) ctx.suspend(); boton.setAttribute("aria-pressed", "false"); }
+  boton.onclick = e => { e.stopPropagation(); quiere = !sonando; localStorage.setItem("propuesta_musica", quiere ? "1" : "0"); quiere ? prender() : apagar(); };
+  let quiere = localStorage.getItem("propuesta_musica") !== "0";
+  const primerToque = () => { if (quiere && !sonando) prender(); ["pointerdown", "keydown", "touchend"].forEach(ev => removeEventListener(ev, primerToque, true)); };
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) ["pointerdown", "keydown", "touchend"].forEach(ev => addEventListener(ev, primerToque, true));
+  document.addEventListener("visibilitychange", () => { if (!ctx) return; document.hidden ? ctx.suspend() : (sonando && ctx.resume()); });
+</script>
+</body>
+</html>

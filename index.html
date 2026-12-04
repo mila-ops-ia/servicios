@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mila · Ops & IA — Webs, automatizaciones y agentes</title>
-<meta name="description" content="Webs que venden, automatizaciones y agentes de IA para pymes. Primero entiendo cómo trabajás, después hago que funcione solo.">
+<meta name="description" content="Webs que venden, automatizaciones y agentes de IA para pymes. Te armo la web, la tienda o la app para que tu negocio se ordene solo.">
 <meta property="og:title" content="Mila · Ops & IA">
 <meta property="og:description" content="Webs, automatizaciones y agentes de IA para negocios que viven en planillas y WhatsApp.">
 <meta property="og:image" content="img/retrato.png">
@@ -99,6 +99,7 @@
   .icono svg{width:26px;height:26px}
   .tarjeta h3{font-size:1.4rem;font-weight:800;margin-bottom:10px}
   .tarjeta p{margin:0;color:var(--gris);flex:1}
+  #servicios .grilla{grid-template-columns:repeat(2,1fr)}
   .tarjeta .ejemplo{margin-top:16px;font-size:.88rem;color:var(--violeta-osc);background:var(--lila-suave);border-radius:14px;padding:10px 14px}
 
   /* Demo de Mili */
@@ -235,11 +236,72 @@
     .menu{padding-left:18px}
     .marca{font-size:1.15rem}
     .tarjeta,.caso,.paquete{padding:26px}
+    #servicios .grilla{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+    #servicios .tarjeta{padding:18px}
+    #servicios .tarjeta h3{font-size:1rem;overflow-wrap:anywhere}
+    #servicios .tarjeta p{font-size:.88rem}
     .ventana{border-radius:18px}
     .ventana-barra .url{display:none}
     .ventana-barra{justify-content:space-between}
     .ventana iframe{height:640px}
   }
+  .angosto{max-width:720px}
+  .lista-precios{list-style:none;padding:0;margin:26px 0 0;background:#fff;border-radius:var(--radio);border:1px solid rgba(28,28,39,.06)}
+  .lista-precios li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;border-top:1px solid rgba(28,28,39,.07)}
+  .lista-precios li:first-child{border-top:0}
+  .lista-precios b{display:block;font-size:1.05rem}
+  .lista-precios small{display:block;color:var(--gris);font-size:.88rem;margin-top:2px}
+  .lista-precios span{font-family:var(--display);font-weight:800;font-size:1.15rem;white-space:nowrap;color:var(--violeta)}
+  .nota-precios{color:var(--gris);font-size:.92rem;margin-top:14px}
+  .lista-casos{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+  .lista-casos li{background:#fff;border-radius:14px;padding:14px 18px;color:var(--gris);font-size:.95rem}
+  .lista-casos b{color:var(--tinta)}
+  .lista-casos a{color:var(--violeta);font-weight:700;white-space:nowrap}
+
+  /* País y acompañamiento */
+  .pais{border:1.5px solid rgba(28,28,39,.15);background:#fff;border-radius:999px;padding:6px 12px;font:600 .9rem var(--texto);cursor:pointer;color:var(--tinta)}
+  .de-la-mano{margin-top:22px;background:var(--lila-suave);border-radius:22px;padding:18px 20px}
+  .de-la-mano b{font-size:1.05rem}
+  .de-la-mano p{margin:6px 0 0;color:var(--gris);font-size:.95rem}
+  .de-la-mano span{color:var(--violeta);font-weight:700}
+
+  /* Diagnóstico */
+  .diag{margin-top:24px;background:#fff;border-radius:var(--radio);padding:24px 20px;border:1px solid rgba(28,28,39,.06)}
+  .diag-paso{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+  .diag-barra{height:6px;border-radius:99px;background:var(--crema-2);margin:8px 0 18px;overflow:hidden}
+  .diag-barra i{display:block;height:100%;background:var(--violeta);border-radius:99px;transition:width .3s ease}
+  .diag h3{font-size:1.35rem;font-weight:800;margin:0 0 14px}
+  .diag-op{display:grid;gap:8px}
+  .diag-op button{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--crema-2);background:var(--crema);border-radius:16px;padding:13px 14px;font:600 .98rem var(--texto);color:var(--tinta);cursor:pointer}
+  .diag-op button:hover,.diag-op button:focus-visible{border-color:var(--violeta);outline:0}
+  .diag-op span{font-size:1.3rem}
+  .diag-otro{display:grid;gap:8px;font-weight:600;font-size:.95rem}
+  .diag-otro input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--crema-2);background:var(--crema);color:var(--tinta)}
+  .diag-otro input:focus{outline:none;border-color:var(--violeta)}
+  .diag-op .boton{justify-self:start}
+  .diag-volver{margin-top:12px;background:none;border:0;color:var(--gris);font:600 .9rem var(--texto);cursor:pointer;padding:4px 0}
+  .diag-res p{margin:0 0 12px;color:var(--gris)}
+  .diag-res .reco{background:var(--lila-suave);border-radius:18px;padding:16px 18px;margin:14px 0}
+  .diag-res .reco small{display:block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violeta)}
+  .diag-res .reco b{display:flex;justify-content:space-between;gap:10px;font-family:var(--display);font-size:1.3rem;margin:4px 0}
+  .diag-res .reco b span{color:var(--violeta);white-space:nowrap}
+  .diag-res .reco p{margin:0;font-size:.95rem}
+  .diag-res .extra{font-size:.92rem}
+
+
+  /* Barra de abajo en el celu, como una app */
+  .tabs{display:none}
+  @media (max-width:980px){
+    .tabs{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:#fff;border-radius:22px;
+      box-shadow:0 10px 30px rgba(28,28,39,.18);border:1px solid rgba(28,28,39,.08);padding:6px}
+    .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:16px;text-decoration:none;font-size:.7rem;font-weight:600;color:var(--gris)}
+    .tabs a span{font-size:1.2rem;line-height:1}
+    .tabs a[aria-current="true"]{background:var(--lila-suave);color:var(--violeta)}
+    body{padding-bottom:84px}
+    .menu .boton-chico{display:none}
+  }
+  .mensajes{min-height:390px}
+  section{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -247,13 +309,13 @@
 <header class="menu">
   <a class="marca" href="#inicio">mila<span>·</span>ops</a>
   <nav aria-label="Secciones">
-    <a href="#servicios">Qué hago</a>
-    <a href="#demo">Demo</a>
-    <a href="#casos">Casos</a>
-    <a href="#proceso">Cómo trabajo</a>
-    <a href="#paquetes">Paquetes</a>
+    <a href="#diagnostico">Diagnóstico</a>
+    <a href="#precios">Precios</a>
+    <a href="#casos">Demos</a>
+    <a href="#contacto">Contacto</a>
   </nav>
-  <a class="boton boton-violeta boton-chico" href="#contacto">Contame tu caso</a>
+  <div style="display:flex;gap:6px;align-items:center"><button type="button" class="pais" data-pais-boton aria-label="Cambiar país">🌎</button>
+<a class="boton boton-violeta boton-chico" href="#contacto">Contame tu caso</a></div>
 </header>
 
 <main>
@@ -262,16 +324,11 @@
   <div class="contenedor">
     <div>
       <span class="etiqueta">Webs · Automatizaciones · Agentes de IA</span>
-      <h1>Primero entiendo cómo trabajás. Después hago que <em>funcione solo.</em></h1>
-      <p class="bajada">Armo webs, automatizaciones y asistentes de IA para negocios que hoy viven en planillas y WhatsApp. Vengo de 10 años en operaciones, así que antes de construir nada miro tu proceso.</p>
+      <h1>¿Seguís anotando pedidos <em>en el chat?</em></h1>
+      <p class="bajada">Te armo la web, la tienda o la app para que tu negocio se ordene solo.</p>
       <div class="acciones">
         <a class="boton boton-violeta" href="#contacto">Charlemos 30 minutos, sin costo</a>
-        <a class="boton boton-borde" href="#casos">Ver lo que construí</a>
-      </div>
-      <div class="sellos">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hablo de tu negocio, no de código</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Te lo dejo andando, con instructivo</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Argentina y Paraguay</span>
+        <a class="boton boton-borde" href="#diagnostico">Hacé el diagnóstico · 1 minuto</a>
       </div>
     </div>
 
@@ -285,291 +342,72 @@
   </div>
 </section>
 
-<!-- ¿Te pasa esto? -->
-<section class="dolor">
-  <div class="contenedor">
-    <span class="etiqueta">¿Te suena?</span>
-    <h2>Tu negocio crece, pero <em>todo sigue a mano.</em></h2>
-    <div class="dolores">
-      <div class="dolor-item revelar"><div class="emoji">📋</div><p><b>Planillas sueltas</b> que solo entiende una persona y nadie sabe cuál es la última.</p></div>
-      <div class="dolor-item revelar"><div class="emoji">🔁</div><p><b>Copiar y pegar</b> los mismos datos entre el mail, WhatsApp y el Excel todas las semanas.</p></div>
-      <div class="dolor-item revelar"><div class="emoji">💬</div><p><b>Responder lo mismo</b> veinte veces por día: precios, horarios, “¿cómo pago?”.</p></div>
-      <div class="dolor-item revelar"><div class="emoji">🤷‍♀️</div><p><b>No saber si te va bien</b> hasta fin de mes, cuando ya es tarde para corregir.</p></div>
-    </div>
-    <p class="remate">Casi siempre el problema no es la tecnología. Es un proceso que nadie definió, un dato que nadie mira o una tarea que se repite. Eso es lo primero que arreglo.</p>
+
+<!-- Diagnóstico -->
+<section id="diagnostico" style="padding-top:20px">
+  <div class="contenedor angosto">
+    <span class="etiqueta">Diagnóstico · 1 minuto</span>
+    <h2>¿En qué te puedo <em>ayudar?</em></h2>
+    <div class="diag" id="diag" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- Servicios -->
-<section id="servicios">
-  <div class="contenedor">
-    <div class="cabecera">
-      <span class="etiqueta">Qué hago</span>
-      <h2>Seis formas de sacarte <em>trabajo de encima.</em></h2>
-      <p>Podés empezar por una sola. Muchas veces la primera automatización ya te devuelve horas por semana.</p>
-    </div>
-    <div class="grilla">
-      <article class="tarjeta revelar">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-        <h3>Diagnóstico</h3>
-        <p>Miramos juntos cómo trabajás hoy, qué tareas se repiten y dónde se pierde tiempo o plata. Te llevás un mapa claro de por dónde empezar.</p>
-        <div class="ejemplo">Ej.: “Pasás 6 horas por semana armando el reporte de ventas.”</div>
-      </article>
-      <article class="tarjeta revelar">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
-        <h3>Webs que venden</h3>
-        <p>Una página clara para tu negocio, con botón de WhatsApp y un formulario que carga cada consulta en tu planilla, sin que tengas que copiar nada.</p>
-        <div class="ejemplo">Ej.: cada consulta llega ordenada con nombre, producto y fecha.</div>
-      </article>
-      <article class="tarjeta revelar">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
-        <h3>Automatizaciones</h3>
-        <p>Reportes que se arman solos, recordatorios de cobro, avisos al equipo y planillas que se cargan mientras dormís.</p>
-        <div class="ejemplo">Ej.: todos los días a las 8 te llega el resumen del día.</div>
-      </article>
-      <article class="tarjeta revelar">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-        <h3>Apps de gestión</h3>
-        <p>Clientes, cobros, stock o pedidos en un solo lugar, con un tablero que te dice cómo va el negocio. Se usa desde la compu y el celular.</p>
-        <div class="ejemplo">Ej.: ver quién te debe, cuánto y desde cuándo, en un clic.</div>
-      </article>
-      <article class="tarjeta revelar">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V3M9 13h.01M15 13h.01"/></svg></div>
-        <h3>Agentes de IA</h3>
-        <p>Asistentes con personalidad propia que responden consultas, ordenan pedidos o te explican tus números en palabras simples.</p>
-        <div class="ejemplo">Ej.: “Hoy vencen 3 cobros, ya les mandé el recordatorio.”</div>
-      </article>
-      <article class="tarjeta revelar">
-        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/></svg></div>
-        <h3>Instructivos y videos</h3>
-        <p>Una herramienta que nadie usa no sirve. Te dejo guías paso a paso con capturas y videos cortos para que tu equipo la adopte de verdad.</p>
-        <div class="ejemplo">Ej.: un paso por hoja, con letra grande, para cualquier edad.</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Demo de Mili -->
-<section class="demo" id="mili">
-  <div class="contenedor">
-    <div class="cabecera">
-      <span class="etiqueta">Agentes con cara</span>
-      <h2>Ella es Mili. Te dice cómo va tu negocio.</h2>
-      <p>Mis asistentes no muestran solo gráficos: te cuentan en palabras qué está pasando y qué hacer. Probá cómo reacciona Mili según los números.</p>
-    </div>
-    <div class="demo-caja revelar">
-      <div class="cara">
-        <img id="cara-mili" src="img/risa.png" alt="Mili riéndose">
-        <span class="estado" id="estado-mili" style="background:var(--verde)">Bien</span>
-      </div>
-      <div>
-        <div class="opciones" role="group" aria-label="Elegí un escenario">
-          <button class="opcion" aria-pressed="true" data-esc="bien">Mes que va bien</button>
-          <button class="opcion" aria-pressed="false" data-esc="mirar">Algo para mirar</button>
-          <button class="opcion" aria-pressed="false" data-esc="actuar">Hay que actuar</button>
-        </div>
-        <p class="lectura" id="lectura-mili"></p>
-        <div class="datos-demo" id="datos-mili"></div>
-        <a class="boton boton-violeta" style="margin-top:22px" href="#demo">Probá a Mili en una app de verdad ↓</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Demo en vivo -->
-<section class="en-vivo" id="demo">
-  <div class="contenedor">
-    <div class="cabecera">
-      <span class="etiqueta">Demo en vivo</span>
-      <h2>Probala acá mismo, <em>sin registrarte.</em></h2>
-      <p>Es Cartera, una app de gestión de préstamos que armé, cargada con clientes inventados. Mirá el tablero, entrá a Salud para ver qué te aconseja Mili, o cargá un préstamo nuevo. Nada de lo que hagas se guarda fuera de tu navegador.</p>
-    </div>
-    <div class="ventana revelar">
-      <div class="ventana-barra">
-        <span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="url">cartera · demo</span>
-        <a class="abrir" href="demo-cartera/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
-      </div>
-      <iframe src="demo-cartera/" title="Demo de Cartera, app de gestión de préstamos" loading="lazy"></iframe>
-    </div>
-    <p class="nota-demo">Algunas ideas para probar: <b>Salud</b> → mirá a quién te dice Mili que llames · <b>Préstamos</b> → cargá uno nuevo · <b>Datos</b> → volvé a los datos de ejemplo cuando quieras.</p>
+<!-- Precios -->
+<section id="precios">
+  <div class="contenedor angosto">
+    <span class="etiqueta">Precios</span>
+    <h2>Precios de lanzamiento, <em>pago único.</em></h2>
+    <ul class="lista-precios">
+      <li><div><b>Web o catálogo</b><small>Lo que vendés, con pedido directo a tu WhatsApp.</small></div><span data-usd="80" data-gs="600000">Gs 600.000</span></li>
+      <li><div><b>Tienda online</b><small>Carrito, buscador y panel de pedidos y stock.</small></div><span data-usd="135" data-gs="1000000">Gs 1.000.000</span></li>
+      <li><div><b>Asistente de compra</b><small>Chat en tu tienda que busca y sugiere. Sin costo mensual.</small></div><span data-usd="45" data-gs="350000">Gs 350.000</span></li>
+      <li><div><b>Automatización</b><small>Un aviso o un reporte que se hace solo por WhatsApp.</small></div><span data-usd="60" data-gs="450000">Gs 450.000</span></li>
+      <li><div><b>App de gestión</b><small>Clientes, cobros o stock en un solo lugar.</small></div><span data-usd="265" data-gs="2000000">Gs 2.000.000</span></li>
+      <li><div><b>Agente de IA</b><small>Responde consultas con tu catálogo. Más uso mensual de IA.</small></div><span data-usd="160" data-gs="1200000">Gs 1.200.000</span></li>
+    </ul>
+    <a class="boton boton-violeta" href="propuesta/" style="margin-top:18px">Ver la propuesta completa →</a>
+    <p class="nota-precios">Hosting incluido, sin costo mensual.</p>
+    <p class="nota-precios" data-moneda-nota hidden></p>
+    <div class="de-la-mano"><b>Siempre de la mano 🤝</b><p>Te enseño a usarla y la dejo andando. Si querés, seguimos juntos: cambios chicos, ayuda y una revisión de números por <span data-usd="20" data-gs="150000" data-suf=" al mes">Gs 150.000 al mes</span>.</p></div>
   </div>
 </section>
 
 <!-- Casos -->
-<section class="casos" id="casos">
-  <div class="contenedor">
-    <div class="cabecera">
-      <span class="etiqueta">Lo que ya construí</span>
-      <h2>Casos reales, <em>andando hoy.</em></h2>
-      <p>Todo lo que ofrezco lo probé primero en proyectos propios y de gente cercana. Te cuento qué hace cada uno y qué resolvió.</p>
-    </div>
-    <div class="grilla">
-      <article class="caso oscuro revelar">
-        <div class="dato">De la libreta a la app</div>
-        <div class="tipo">App de gestión + agente</div>
-        <h3>Cartera de préstamos</h3>
-        <p>Un negocio de préstamos llevaba todo en un cuaderno. Pasamos clientes, préstamos y pagos a una app con acceso privado para las socias.</p>
-        <ul>
-          <li>Cobros, vencimientos y rentabilidad mes a mes.</li>
-          <li>Mili revisa la mora y la concentración y avisa con su cara si hay que actuar.</li>
-          <li>Instructivo en PDF y video para empezar a usarla.</li>
-        </ul>
-        <a class="boton boton-violeta" style="margin-top:22px;align-self:flex-start" href="#demo">Probá la demo ↑</a>
-      </article>
-      <article class="caso revelar">
-        <div class="dato">Todos los días, 8 h</div>
-        <div class="tipo">Automatización</div>
-        <h3>Búsqueda que se hace sola</h3>
-        <p>Un proceso que busca avisos nuevos, los filtra por zona, les pone un puntaje según un perfil y los carga en una planilla compartida, sin tocar nada.</p>
-        <ul>
-          <li>No repite lo que ya vio.</li>
-          <li>Marca con colores cuánto hace que se publicó cada aviso.</li>
-        </ul>
-      </article>
-      <article class="caso revelar">
-        <div class="dato">1 paso por hoja</div>
-        <div class="tipo">Instructivo</div>
-        <h3>Venta con link de pago</h3>
-        <p>Una guía para que un equipo de ventas cobre con link de pago, pensada para gente que no se lleva bien con la tecnología: letra grande, frases cortas, captura completa y zoom de cada paso.</p>
-      </article>
-      <article class="caso revelar">
-        <div class="dato">Web + comunidad</div>
-        <div class="tipo">Plataforma web</div>
-        <h3>De Cero a Estratégico</h3>
-        <p>Mi propia plataforma para compartir lo que aprendo y pruebo con IA, datos y estrategia: series de videos, desafíos, ingreso con usuario y un recorrido personal para cada persona.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Cómo trabajo -->
-<section class="proceso" id="proceso">
-  <div class="contenedor">
-    <div class="cabecera">
-      <span class="etiqueta">Cómo trabajo</span>
-      <h2>Cuatro pasos, <em>sin vueltas.</em></h2>
-    </div>
-    <div class="pasos">
-      <div class="paso revelar"><h3>Charlamos</h3><p>30 minutos por videollamada, sin costo. Me contás qué te quita tiempo y te digo con honestidad si te puedo ayudar.</p></div>
-      <div class="paso revelar"><h3>Mapeo tu proceso</h3><p>Dibujo cómo se trabaja hoy y cómo debería funcionar. Te paso una propuesta con precio cerrado y plazos.</p></div>
-      <div class="paso revelar"><h3>Construyo y probamos</h3><p>Te muestro avances cada semana y lo probamos con tus datos reales antes de darlo por terminado.</p></div>
-      <div class="paso revelar"><h3>Te lo dejo andando</h3><p>Instructivo, video corto y un mes de ajustes incluidos. Si querés, después seguimos con un abono mensual.</p></div>
-    </div>
-    <div class="diferencia revelar">
-      <img src="img/mila.jpg" alt="Foto de Mila">
-      <div>
-        <b>¿Por qué yo y no alguien que solo programa?</b>
-        <p>Pasé 10 años en operaciones: atención al cliente, depósito, logística, facturación, coordinación de equipos y calidad de procesos. Sé lo que es apagar incendios todos los días. Por eso construyo las herramientas que me hubiera gustado tener en cada una de esas etapas.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Paquetes -->
-<section id="paquetes">
-  <div class="contenedor">
-    <div class="cabecera">
-      <span class="etiqueta">Paquetes</span>
-      <h2>Precio cerrado, <em>sin sorpresas.</em></h2>
-      <p>Son puntos de partida. Después del diagnóstico te paso un precio final según lo que tu negocio necesite.</p>
-    </div>
-    <div class="paquetes">
-      <article class="paquete revelar">
-        <span class="nombre">Para arrancar</span>
-        <h3>Web que vende</h3>
-        <div class="precio">desde USD 250</div>
-        <p>Para que te encuentren y te escriban.</p>
-        <ul>
-          <li>Página de una sección, adaptada a celular</li>
-          <li>Botón de WhatsApp y formulario</li>
-          <li>Consultas cargadas en tu planilla</li>
-          <li>Publicación y dominio configurados</li>
-        </ul>
-        <a class="boton boton-borde" href="#contacto">Quiero esta</a>
-      </article>
-      <article class="paquete destacado revelar">
-        <span class="nombre">El más pedido</span>
-        <h3>Automatización</h3>
-        <div class="precio">desde USD 150 <small>por flujo</small></div>
-        <p>Para dejar de hacer lo mismo cada semana.</p>
-        <ul>
-          <li>Diagnóstico de la tarea que más te pesa</li>
-          <li>Reportes, avisos o recordatorios automáticos</li>
-          <li>Conexión entre tus herramientas</li>
-          <li>Instructivo y un mes de ajustes</li>
-        </ul>
-        <a class="boton boton-violeta" href="#contacto">Quiero esta</a>
-      </article>
-      <article class="paquete revelar">
-        <span class="nombre">Para ordenar todo</span>
-        <h3>App + agente</h3>
-        <div class="precio">desde USD 800</div>
-        <p>Para tener tu negocio en un solo lugar.</p>
-        <ul>
-          <li>App de gestión con acceso privado</li>
-          <li>Tablero con los números que importan</li>
-          <li>Asistente con IA que te explica cómo vas</li>
-          <li>Carga de tus datos actuales, PDF y video</li>
-        </ul>
-        <a class="boton boton-borde" href="#contacto">Quiero esta</a>
-      </article>
-    </div>
-    <p class="abono"><b>Abono mensual desde USD 50:</b> soporte, cambios chicos y mejoras para que todo siga andando.</p>
-    <p class="abono" style="margin-top:8px"><b>Asistente de compra desde USD 150:</b> un chat en tu tienda que busca en tu catálogo, sugiere y pasa la charla a tu WhatsApp. Sin IA y sin costo mensual.</p>
-  </div>
-</section>
-
-<!-- Preguntas -->
-<section style="padding-top:0">
-  <div class="contenedor preguntas">
-    <div class="cabecera">
-      <span class="etiqueta">Preguntas frecuentes</span>
-      <h2>Lo que <em>siempre me preguntan.</em></h2>
-    </div>
-    <details><summary>¿Necesito saber de tecnología?</summary><p>No. Vos me contás cómo trabajás y yo me ocupo del resto. Todo lo que te entrego viene con un instructivo pensado para que lo use cualquiera de tu equipo.</p></details>
-    <details><summary>¿Cuánto tarda?</summary><p>Una web o una automatización, entre una y dos semanas. Una app con agente, entre tres y seis, según cuántos datos haya que ordenar.</p></details>
-    <details><summary>¿Qué pasa si después quiero cambiar algo?</summary><p>El primer mes de ajustes está incluido. Después podés seguir con el abono mensual o pedirme cambios puntuales.</p></details>
-    <details><summary>¿Trabajás con negocios de afuera?</summary><p>Sí. Trabajo con Argentina y Paraguay, todo a distancia, y las apps pueden manejar pesos, guaraníes o dólares.</p></details>
-    <details><summary>¿Mis datos quedan seguros?</summary><p>Tus datos son tuyos. Las apps tienen ingreso privado, solo entran las personas que vos autorices y te dejo todo a tu nombre.</p></details>
+<section id="casos" style="padding-top:0">
+  <div class="contenedor angosto">
+    <span class="etiqueta">Demos · andando hoy</span>
+    <ul class="lista-casos">
+      <li><b>Cartera de préstamos</b> · de un cuaderno a una app con Mili que avisa la mora. <a href="demo-cartera/" target="_blank" rel="noopener">Demo ↗</a></li>
+      <li><b>Tiendas online</b> · catálogo, pedidos y stock, en Argentina y Paraguay. <a href="demo-tienda/" target="_blank" rel="noopener">Demo ↗</a></li>
+      <li><b>Reparto</b> · cuánto gana limpio por hora un repartidor. <a href="demo-reparto/" target="_blank" rel="noopener">Demo ↗</a></li>
+      <li><b>Búsqueda automática</b> · avisos filtrados y cargados en una planilla, todos los días.</li>
+    </ul>
   </div>
 </section>
 
 <!-- Contacto -->
 <section class="contacto" id="contacto">
-  <div class="contenedor contacto-grid">
-    <div>
-      <span class="etiqueta">Contacto</span>
-      <h2>Contame qué te <em>quita tiempo.</em></h2>
-      <p>Respondo en menos de 24 horas hábiles. Si no te puedo ayudar, te lo digo y te recomiendo por dónde seguir.</p>
-      <div class="acciones">
-        <a class="boton boton-borde" href="https://www.linkedin.com/in/milagros-sanabria/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="boton boton-borde" href="mailto:milagrosbelensanabria@gmail.com">Mail</a>
-      </div>
+  <div class="contenedor angosto" style="text-align:center">
+    <h2>Contame qué te <em>quita tiempo.</em></h2>
+    <p>Contame qué te quita tiempo y lo pensamos juntos 💜</p>
+    <div class="acciones" style="justify-content:center">
+      <a class="boton boton-violeta" id="boton-wa" href="https://wa.me/595985230647" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      <a class="boton boton-borde" href="https://www.linkedin.com/in/milagros-sanabria/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <form class="formulario" id="formulario">
-      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
-      <label>Tu negocio<input name="negocio" placeholder="Ej.: distribuidora, consultorio, préstamos" required></label>
-      <label>¿Qué te interesa?
-        <select name="interes">
-          <option>Todavía no sé, quiero un diagnóstico</option>
-          <option>Una web</option>
-          <option>Automatizar una tarea</option>
-          <option>Una app de gestión</option>
-          <option>Un agente de IA</option>
-        </select>
-      </label>
-      <label>¿Qué tarea repetís todas las semanas?<textarea name="tarea" placeholder="Contámelo como se lo contarías a una amiga"></textarea></label>
-      <button class="boton boton-violeta" type="submit">Enviar por WhatsApp</button>
-      <small id="aviso-form">Se abre WhatsApp con tu mensaje listo para enviar.</small>
-    </form>
   </div>
 </section>
 </main>
 
+<nav class="tabs" aria-label="Ir a">
+  <a href="#inicio" data-sec="inicio"><span>🏠</span>Inicio</a>
+  <a href="#diagnostico" data-sec="diagnostico"><span>🩺</span>Diagnóstico</a>
+  <a href="#precios" data-sec="precios"><span>🏷️</span>Precios</a>
+  <a href="#casos" data-sec="casos"><span>📱</span>Demos</a>
+  <a href="#contacto" data-sec="contacto"><span>💬</span>Contacto</a>
+</nav>
+
 <footer>
   <div class="contenedor">
-    <span>mila·ops — webs, automatizaciones y agentes de IA · Buenos Aires</span>
     <span><a href="https://mila-ops-ia.github.io" target="_blank" rel="noopener">Mi recorrido</a> · <a href="https://github.com/mila-ops-ia" target="_blank" rel="noopener">GitHub</a> · <a href="kit/">Kit de marca</a></span>
   </div>
 </footer>
@@ -612,50 +450,88 @@
   const espera = ms => new Promise(r => setTimeout(r, ms));
   reproducir();
 
-  // Demo de Mili
-  const escenarios = {
-    bien:{cara:"risa",alt:"Mili riéndose",estado:"Bien",color:"var(--verde)",
-      texto:"¡Vamos muy bien! Cobraste el 94 % de lo que vencía y la ganancia subió respecto al mes pasado. Podés seguir así.",
-      datos:[["Cobrado","94 %"],["Mora","3 %"],["Ganancia","+12 %"]]},
-    mirar:{cara:"pensando",alt:"Mili pensando",estado:"Atención",color:"var(--ambar)",
-      texto:"Hay algo para mirar: un solo cliente tiene el 30 % de la plata en la calle. Si se atrasa, se te complica el mes.",
-      datos:[["Cobrado","86 %"],["Concentración","30 %"],["Ganancia","+2 %"]]},
-    actuar:{cara:"sorpresa",alt:"Mili sorprendida",estado:"Alerta",color:"var(--coral)",
-      texto:"Hay que actuar: la mora pasó el 15 % y tres clientes llevan más de 10 días sin pagar. Te armé la lista para llamarlos hoy.",
-      datos:[["Cobrado","71 %"],["Mora","16 %"],["Ganancia","−8 %"]]}
-  };
-  ["risa","pensando","sorpresa"].forEach(n => { const i = new Image(); i.src = "img/" + n + ".png"; });
-  function mostrar(clave){
-    const e = escenarios[clave];
-    const img = document.getElementById("cara-mili");
-    img.src = "img/" + e.cara + ".png"; img.alt = e.alt;
-    const est = document.getElementById("estado-mili");
-    est.textContent = e.estado; est.style.background = e.color;
-    document.getElementById("lectura-mili").textContent = e.texto;
-    document.getElementById("datos-mili").innerHTML = e.datos.map(([k,v]) => `<span>${k}: <b>${v}</b></span>`).join("");
-    document.querySelectorAll(".opcion").forEach(b => b.setAttribute("aria-pressed", b.dataset.esc === clave));
-  }
-  document.querySelectorAll(".opcion").forEach(b => b.addEventListener("click", () => mostrar(b.dataset.esc)));
-  mostrar("bien");
 
-  // Formulario → WhatsApp (o mail)
-  document.getElementById("formulario").addEventListener("submit", ev => {
-    ev.preventDefault();
-    const f = new FormData(ev.target);
-    const texto = `Hola Mila, soy ${f.get("nombre")} (${f.get("negocio")}).\nMe interesa: ${f.get("interes")}.\n${f.get("tarea") ? "Lo que repito todas las semanas: " + f.get("tarea") : ""}`;
-    const url = WHATSAPP
-      ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`
-      : `mailto:${MAIL}?subject=${encodeURIComponent("Consulta desde la web")}&body=${encodeURIComponent(texto)}`;
-    window.open(url, "_blank", "noopener");
-  });
+  // Botón de WhatsApp con mensaje listo
+  document.getElementById("boton-wa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola! Vi tu web mila·ops y quiero consultarte.")}`;
   if(!WHATSAPP){
     document.querySelector("#formulario button").textContent = "Enviar mi consulta";
     document.getElementById("aviso-form").textContent = "Se abre tu mail con el mensaje listo para enviar.";
   }
 
+  // Diagnóstico: 4 preguntas y una recomendación (todo en el navegador, no se guarda nada)
+  (() => {
+    const PREG = [
+      { k: "rubro", t: "¿Qué ofrece tu negocio?", o: [["🛍️","Productos"],["🍰","Comida o pedidos"],["👗","Ropa o accesorios"],["💅","Belleza o estética"],["✂️","Servicios o turnos"],["📦","Reparto o envíos"],["💵","Préstamos o cobros"],["✏️","Otro"]] },
+      { k: "canal", t: "¿Por dónde te llegan los pedidos o consultas?", o: [["💬","Solo por WhatsApp"],["📸","Instagram y WhatsApp"],["🏪","En persona"],["🌐","Ya tengo web"]] },
+      { k: "dolor", t: "¿Qué te quita más tiempo?", o: [["🔁","Responder siempre lo mismo"],["📝","Anotar pedidos y cuentas"],["📊","No saber si gano o pierdo"],["⏰","Perseguir cobros o avisar"],["✏️","Otra cosa"]] },
+      { k: "volumen", t: "¿Cuántos pedidos o clientes tenés por semana?", o: [["🌱","Menos de 10"],["🌿","Entre 10 y 50"],["🌳","Más de 50"]] }
+    ];
+    const SERV = {
+      web: { n: "Web o catálogo", usd: 80, gs: 600000, d: "Tus productos y precios a la vista, con pedido directo a tu WhatsApp. Dejás de mandar fotos y precios uno por uno." },
+      tienda: { n: "Tienda online", usd: 135, gs: 1000000, d: "Carrito, buscador y un panel donde ves pedidos y stock. El pedido te llega armado." },
+      asistente: { n: "Asistente de compra", usd: 45, gs: 350000, d: "Un chat en tu tienda que responde y sugiere productos por vos, sin costo mensual." },
+      auto: { n: "Automatización", usd: 60, gs: 450000, d: "Avisos y recordatorios que salen solos por WhatsApp, sin que tengas que acordarte." },
+      app: { n: "App de gestión", usd: 265, gs: 2000000, d: "Clientes, cobros y números en un solo lugar, para saber cómo va tu negocio de un vistazo." }
+    };
+    const caja = document.getElementById("diag"), r = {};
+    let paso = 0;
+    function pregunta() {
+      const q = PREG[paso];
+      caja.innerHTML = `<div class="diag-paso">Pregunta ${paso + 1} de ${PREG.length}</div><div class="diag-barra"><i style="width:${paso / PREG.length * 100}%"></i></div>
+        <h3>${q.t}</h3><div class="diag-op">${q.o.map(([e, t], i) => `<button type="button" data-i="${i}"><span>${e}</span>${t}</button>`).join("")}</div>
+        ${paso ? '<button type="button" class="diag-volver">← Volver</button>' : ""}`;
+      const avanzar = v => { r[q.k] = v; paso++; paso < PREG.length ? pregunta() : resultado(); };
+      caja.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
+        const v = q.o[b.dataset.i][1];
+        if (!/^Otr[oa]/.test(v)) return avanzar(v);
+        // «Otro»: que lo escriba con sus palabras
+        caja.querySelector(".diag-op").innerHTML = `<label class="diag-otro">Contame en pocas palabras<input type="text" maxlength="60" placeholder="${q.k === "rubro" ? "Ej.: vendo plantas" : "Ej.: armar los presupuestos"}"></label>
+          <button type="button" class="boton boton-violeta">Siguiente →</button>`;
+        const inp = caja.querySelector(".diag-otro input"), sig = caja.querySelector(".diag-op .boton");
+        inp.focus();
+        const ok = () => avanzar((q.k === "rubro" ? "Otro: " : "Otra cosa: ") + (inp.value.trim() || "sin detalle"));
+        sig.onclick = ok; inp.onkeydown = e => { if (e.key === "Enter") ok(); };
+      });
+      const v = caja.querySelector(".diag-volver"); if (v) v.onclick = () => { paso--; pregunta(); };
+    }
+    function resultado() {
+      const vendeCosas = ["Productos", "Comida o pedidos", "Ropa o accesorios"].includes(r.rubro);
+      const sinWeb = r.canal !== "Ya tengo web";
+      let id;
+      if (r.dolor === "Responder siempre lo mismo") id = sinWeb ? "web" : "asistente";
+      else if (r.dolor === "Anotar pedidos y cuentas") id = vendeCosas ? "tienda" : "app";
+      else if (r.dolor === "No saber si gano o pierdo") id = "app";
+      else if (r.dolor === "Perseguir cobros o avisar") id = "auto";
+      else id = vendeCosas ? (sinWeb ? "web" : "tienda") : "app";
+      const etapa = r.volumen === "Menos de 10" ? "Estás arrancando: conviene algo simple, que te ordene desde el principio."
+        : r.volumen === "Entre 10 y 50" ? "Ya tenés movimiento: es el momento de ordenarlo antes de que te desborde."
+        : "Tenés volumen: cada tarea que se hace sola te devuelve horas por semana.";
+      const s = SERV[id];
+      const extra = sinWeb && !["web", "tienda"].includes(id) && vendeCosas ? `<p class="extra">Y como hoy todo pasa por el chat, un <b>catálogo online</b> sería un buen segundo paso.</p>` : "";
+      const resumen = `Hola! Hice el diagnóstico en mila·ops. Ofrezco: ${r.rubro}. Pedidos por: ${r.canal}. Lo que más tiempo me quita: ${r.dolor}. Por semana: ${r.volumen}. Me recomendó: ${s.n}.`;
+      caja.innerHTML = `<div class="diag-res"><div class="diag-paso">Tu diagnóstico</div><div class="diag-barra"><i style="width:100%"></i></div>
+        <p>${etapa}</p>
+        <div class="reco"><small>Lo que te recomiendo</small><b>${s.n}<span data-usd="${s.usd}" data-gs="${s.gs}">Gs ${s.gs.toLocaleString("es-AR")}</span></b><p>${s.d}</p></div>
+        ${extra}
+        <div class="acciones"><a class="boton boton-violeta" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(resumen)}">Charlemos tu caso</a>
+        <button type="button" class="boton boton-borde" id="diag-otra">Hacerlo de nuevo</button></div></div>`;
+      document.getElementById("diag-otra").onclick = () => { paso = 0; pregunta(); };
+      if (window.Moneda) Moneda.pintar();
+    }
+    pregunta();
+  })();
+
+  // Marca en la barra la sección que se está viendo
+  const tabs = document.querySelectorAll(".tabs a");
+  const secObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) tabs.forEach(t => t.setAttribute("aria-current", t.dataset.sec === e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["inicio", "diagnostico", "precios", "casos", "contacto"].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+
   // Aparición al hacer scroll
   const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("visible"); obs.unobserve(e.target); } }), {threshold:.12});
   document.querySelectorAll(".revelar").forEach(el => obs.observe(el));
 </script>
+<script src="js/moneda.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tienda · demo mila·ops</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Estrenamos tienda online 💖 Perfumes, cosmética y regalos, con entregas en San Lorenzo. Elegís y pagás al coordinar.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="img/icono.svg?v=6" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css?v=8">
+  <link rel="stylesheet" href="css/candy.css?v=26">
+</head>
+<body>
+  <header class="top">
+    <button type="button" class="btn-menu" id="btnMenu" aria-label="Menú de productos" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+    </button>
+    <a href="#/" class="marca" aria-label="milastorepy, inicio">
+      <span class="logo-caja">mila</span><span class="logo-texto">storepy</span><img class="bandera bandera-logo" src="img/bandera.svg" alt="" width="24" height="16">
+    </a>
+    <a href="#/catalogo" class="top-link" id="linkProductos">Productos</a>
+    <a href="#/pedido" class="btn-pedido-top" id="btnPedidoTop" aria-label="Ver pedido">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.6 3H21l-2 8H7.4L4.4 2H1v2h2.6l2.8 12.4A2 2 0 0 0 8.3 18H19v-2H8.3l-.4-1.9h11.2L22 5H6Z"/></svg>
+      <span class="contador" id="contadorTop" hidden>0</span>
+    </a>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div class="barra-pedido" id="barraPedido" hidden>
+    <a href="#/pedido" class="barra-btn">
+      <span id="barraTexto">Ver pedido</span>
+      <strong id="barraTotal">Gs 0</strong>
+    </a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=20"></script>
+  <script src="js/productos-demo.js?v=1"></script>
+  <script src="js/navidad.js?v=3"></script>
+  <script src="js/acceso.js?v=2"></script>
+  <script src="js/store.js?v=12"></script>
+  <script src="js/app.js?v=39"></script>
+  <script src="js/demo.js?v=1"></script>
+</body>
+</html>
