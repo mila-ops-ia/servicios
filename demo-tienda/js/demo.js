@@ -2,7 +2,7 @@
 (() => {
   const css = document.createElement("style");
   css.textContent = `
-  .demo-cinta{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;background:#2b2470;color:#fff;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:8px 14px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}
+  .demo-cinta{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;background:#2b2470;color:#fff;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}
   .barra-pedido:not([hidden])~.demo-cinta{bottom:calc(78px + env(safe-area-inset-bottom))}
   .demo-aviso{position:fixed;inset:0;z-index:10000;background:rgba(20,16,50,.55);display:grid;place-items:center;padding:24px}
   .demo-aviso div{background:#fff;color:#1d1a3a;border-radius:20px;padding:22px;max-width:320px;text-align:center;font:15px/1.45 system-ui,sans-serif}
