@@ -577,7 +577,7 @@
   });
 
   // Compartir la web: menú del celu si existe, si no WhatsApp
-  const TXT_COMPARTIR = "✨ ¡Novedad! Lancé mila·ops 💜\nArmo webs, tiendas y apps para emprendimientos que hoy viven en el chat, para que tu negocio se ordene solo.\n\n👉 Hacé el diagnóstico en 1 minuto y te digo qué te conviene\n👉 Probá mis demos: tocás todo antes de decidir\n👉 Precios de lanzamiento, pago único\n\n🎁 Y si conocés a alguien que lo necesite, recomendámelo y ganás el 20 %";
+  const TXT_COMPARTIR = "✨ ¡Novedad! Lancé mila·ops 💜\nArmo webs, tiendas y apps para emprendimientos que hoy viven en el chat, para que tu negocio se ordene solo.\n\n👉 Hacé el diagnóstico en 1 minuto y te digo qué te conviene\n👉 Probá mis demos: tocás todo antes de decidir\n👉 3 niveles con precios de lanzamiento, en hasta 3 cuotas\n\n🎁 Y si conocés a alguien que lo necesite, recomendámelo y ganás el 20 %";
   const URL_WEB = "https://mila-ops-ia.github.io/servicios/";
   document.querySelectorAll("[data-compartir]").forEach(b => b.onclick = async () => {
     if (navigator.share) { try { await navigator.share({ title: "mila·ops", text: TXT_COMPARTIR, url: URL_WEB }); return; } catch (e) { if (e.name === "AbortError") return; } }
